@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schatzhaus – Wir geben Ihren Werten einen neuen Wert</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --gold-pale: #F5ECD7;
+      --dark: #0E0D0B;
+      --dark2: #1A1915;
+      --dark3: #252420;
+      --cream: #F9F5EE;
+      --text-muted: #8A8475;
+      --border: rgba(201,168,76,0.2);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--dark);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 5vw;
+      background: rgba(14,13,11,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.6rem;
+      text-decoration: none;
+    }
+
+    .logo-emblem {
+      width: 38px; height: 38px;
+      background: var(--gold);
+      clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: var(--dark); font-weight: 700;
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-weight: 600;
+      color: var(--gold-light); letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex; gap: 2.5rem; list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none; color: var(--text-muted);
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .nav-cta {
+      display: flex; align-items: center; gap: 0.5rem;
+      background: var(--gold);
+      color: var(--dark) !important;
+      padding: 0.55rem 1.2rem;
+      border-radius: 2px;
+      font-weight: 600 !important;
+      font-size: 0.82rem !important;
+      letter-spacing: 0.1em !important;
+      text-decoration: none !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--gold-light) !important; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      padding: 8rem 5vw 5rem;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 60% 40%, rgba(201,168,76,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.05) 0%, transparent 50%),
+        linear-gradient(170deg, #0E0D0B 0%, #1A1810 50%, #0E0D0B 100%);
+    }
+
+    .hero-grain {
+      position: absolute; inset: 0; opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .hero-deco-line {
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.2) 30%, rgba(201,168,76,0.2) 70%, transparent);
+      opacity: 0.4;
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 900px; text-align: center;
+      animation: fadeUp 1s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      border: 1px solid var(--border);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    .hero-badge-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%; background: var(--gold);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 700; line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title em {
+      font-style: italic; color: var(--gold-light);
+    }
+
+    .hero-sub {
+      font-size: 1.1rem; color: var(--text-muted);
+      line-height: 1.7; max-width: 600px; margin: 0 auto 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-pills {
+      display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center;
+      margin-bottom: 3rem; font-size: 0.82rem; color: var(--text-muted);
+    }
+
+    .hero-pill {
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+
+    .hero-pill::before {
+      content: '✦';
+      color: var(--gold); font-size: 0.6rem;
+    }
+
+    .hero-btns {
+      display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;
+    }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 0.9rem 2rem; border-radius: 2px;
+      font-weight: 600; font-size: 0.9rem; letter-spacing: 0.08em;
+      text-decoration: none; text-transform: uppercase;
+      transition: all 0.25s;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(201,168,76,0.25);
+    }
+
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      padding: 0.9rem 2rem; border-radius: 2px;
+      font-weight: 500; font-size: 0.9rem; letter-spacing: 0.08em;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.05);
+      transform: translateY(-2px);
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 7rem 5vw; }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 600; line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-title em { font-style: italic; color: var(--gold-light); }
+
+    .divider {
+      width: 40px; height: 2px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      margin: 1.5rem 0 2.5rem;
+    }
+
+    /* ── ANKAUF CATEGORIES ── */
+    #ankauf { background: var(--dark2); }
+
+    .ankauf-header { text-align: center; margin-bottom: 4rem; }
+    .ankauf-header .divider { margin: 1.5rem auto 0; }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5px;
+      background: var(--border);
+      border: 1.5px solid var(--border);
+      max-width: 1200px; margin: 0 auto;
+    }
+
+    .cat-card {
+      background: var(--dark2);
+      padding: 2rem 1.8rem;
+      display: flex; flex-direction: column; gap: 0.8rem;
+      transition: background 0.25s;
+      cursor: default;
+    }
+
+    .cat-card:hover { background: var(--dark3); }
+
+    .cat-icon {
+      width: 44px; height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
+
+    .cat-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 600;
+      color: var(--cream);
+    }
+
+    .cat-desc {
+      font-size: 0.83rem; color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ── SERVICE ── */
+    #service {
+      background: var(--dark);
+      display: flex; align-items: flex-start; gap: 6rem;
+      flex-wrap: wrap;
+    }
+
+    .service-left { flex: 1; min-width: 280px; }
+
+    .service-right {
+      flex: 1; min-width: 280px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    }
+
+    .service-card {
+      padding: 1.8rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .service-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .service-card-icon {
+      font-size: 1.5rem; margin-bottom: 1rem;
+    }
+
+    .service-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 600;
+      color: var(--gold-light); margin-bottom: 0.5rem;
+    }
+
+    .service-card-text {
+      font-size: 0.82rem; color: var(--text-muted); line-height: 1.65;
+    }
+
+    /* ── QUOTE BANNER ── */
+    .quote-banner {
+      background: linear-gradient(135deg, #1C1A12, #252218);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 4rem 5vw;
+      text-align: center;
+    }
+
+    .quote-banner blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.3rem, 2.5vw, 2rem);
+      font-style: italic;
+      color: var(--gold-light);
+      max-width: 760px; margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    .quote-banner cite {
+      display: block; margin-top: 1.2rem;
+      font-family: 'Jost', sans-serif;
+      font-style: normal; font-size: 0.78rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ── WHY US ── */
+    #warum {
+      background: var(--dark2);
+      display: flex; gap: 6rem; flex-wrap: wrap; align-items: center;
+    }
+
+    .warum-list { flex: 1; min-width: 280px; }
+
+    .warum-item {
+      display: flex; align-items: flex-start; gap: 1.2rem;
+      padding: 1.4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .warum-item:last-child { border-bottom: none; }
+
+    .warum-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700;
+      color: var(--gold); opacity: 0.35;
+      line-height: 1; min-width: 2.5rem;
+    }
+
+    .warum-text strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 600;
+      color: var(--cream); margin-bottom: 0.3rem;
+    }
+
+    .warum-text p {
+      font-size: 0.82rem; color: var(--text-muted); line-height: 1.6;
+    }
+
+    .warum-visual {
+      flex: 1; min-width: 280px;
+      border: 1px solid var(--border);
+      padding: 3rem 2.5rem;
+      position: relative;
+    }
+
+    .warum-visual::before {
+      content: '';
+      position: absolute; top: -1px; left: 2rem; right: 2rem; height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+
+    .warum-visual-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-style: italic;
+      color: var(--gold-light); margin-bottom: 2rem;
+    }
+
+    .warum-stat {
+      margin-bottom: 2rem;
+    }
+
+    .warum-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; font-weight: 700;
+      color: var(--gold); line-height: 1;
+    }
+
+    .warum-stat-label {
+      font-size: 0.8rem; color: var(--text-muted);
+      letter-spacing: 0.1em; text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+
+    /* ── CONTACT ── */
+    #kontakt { background: var(--dark); }
+
+    .kontakt-inner {
+      max-width: 860px; margin: 0 auto; text-align: center;
+    }
+
+    .kontakt-methods {
+      display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center;
+      margin-top: 3rem;
+    }
+
+    .kontakt-card {
+      flex: 1; min-width: 200px;
+      border: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.25s;
+      display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+    }
+
+    .kontakt-card:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.04);
+      transform: translateY(-4px);
+    }
+
+    .kontakt-card-icon {
+      font-size: 1.8rem; color: var(--gold);
+    }
+
+    .kontakt-card-label {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--text-muted);
+    }
+
+    .kontakt-card-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; color: var(--cream);
+    }
+
+    .form-wrap {
+      margin-top: 4rem; text-align: left;
+      border: 1px solid var(--border);
+      padding: 3rem;
+    }
+
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 600;
+      margin-bottom: 2rem; color: var(--gold-light);
+    }
+
+    .form-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .form-field {
+      display: flex; flex-direction: column; gap: 0.4rem;
+    }
+
+    .form-field.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--text-muted);
+    }
+
+    input, textarea, select {
+      background: var(--dark3); border: 1px solid var(--border);
+      color: var(--cream); padding: 0.75rem 1rem;
+      font-family: 'Jost', sans-serif; font-size: 0.9rem;
+      outline: none; border-radius: 0;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--gold);
+    }
+
+    textarea { resize: vertical; min-height: 120px; }
+
+    option { background: var(--dark3); }
+
+    .form-submit {
+      margin-top: 1.5rem;
+      width: 100%;
+      background: var(--gold); color: var(--dark);
+      border: none; padding: 1rem;
+      font-family: 'Jost', sans-serif; font-size: 0.88rem;
+      font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .form-submit:hover {
+      background: var(--gold-light); transform: translateY(-1px);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark2);
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 5vw;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 600; color: var(--gold-light);
+    }
+
+    .footer-links {
+      display: flex; gap: 2rem;
+    }
+
+    .footer-links a {
+      text-decoration: none; font-size: 0.78rem; color: var(--text-muted);
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-copy {
+      font-size: 0.75rem; color: var(--text-muted);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      #service { flex-direction: column; gap: 3rem; }
+      .service-right { grid-template-columns: 1fr; }
+      #warum { flex-direction: column; gap: 3rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-wrap { padding: 1.8rem; }
+      footer { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-emblem">S</div>
+    <span class="logo-text">Schatzhaus</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#ankauf">Ankauf</a></li>
+    <li><a href="#service">Service</a></li>
+    <li><a href="#warum">Über uns</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <a href="tel:+4930000000" class="nav-cta">☎ Jetzt anrufen</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-deco-line"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Bundesweit im Einsatz · Seit 2015
+    </div>
+    <h1 class="hero-title">
+      Wir geben Ihren<br>
+      <em>vergessenen Schätzen</em><br>
+      neues Leben
+    </h1>
+    <p class="hero-sub">
+      Ob Erbstück, Sammlerstück oder antiker Fund – wir bewerten Ihre Werte professionell, diskret und kostenlos direkt bei Ihnen zu Hause.
+    </p>
+    <div class="hero-pills">
+      <span class="hero-pill">Kostenloser Hausbesuch</span>
+      <span class="hero-pill">Sofortige Barzahlung</span>
+      <span class="hero-pill">Keine versteckten Kosten</span>
+      <span class="hero-pill">Diskrete Abwicklung</span>
+    </div>
+    <div class="hero-btns">
+      <a href="https://wa.me/4930000000" class="btn-primary">💬 WhatsApp Bewertung</a>
+      <a href="#kontakt" class="btn-secondary">Mehr erfahren →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ANKAUF -->
+<section id="ankauf">
+  <div class="ankauf-header">
+    <span class="section-label">Ankauf</span>
+    <h2 class="section-title">Was wir <em>für Sie ankaufen</em></h2>
+    <div class="divider"></div>
+    <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto; font-size: 0.9rem; line-height: 1.7;">
+      Wir sind Spezialisten für eine breite Palette an Wertgegenständen – von antiken Raritäten bis hin zu modernen Luxusgütern.
+    </p>
+  </div>
+
+  <div class="categories-grid">
+
+    <div class="cat-card">
+      <div class="cat-icon">💍</div>
+      <div class="cat-name">Gold & Schmuck</div>
+      <p class="cat-desc">Ankauf von Goldketten, Ringen, Armbändern und Broschen – egal ob defekt, angelaufen oder unvollständig. Wir bewerten alle Legierungen.</p>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-icon">⌚</div>
+      <div class="cat-name">Luxusuhren</div>
+      <p class="cat-desc">Rolex, Omega, Patek Philippe und weitere Premium-Marken. Wir kaufen Damen- und Herrenuhren in jedem Zustand – mit oder ohne Papiere.</p>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-icon">🪙</div>
+      <div class="cat-name">Münzen & Medaillen</div>
+      <p class="cat-desc">Historische Goldmünzen, Silbermünzen, Gedenkmünzen und Medaillen. Wir zahlen faire Tagespreise basierend auf aktuellem Edelmetallkurs.</p>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-icon">🥄</div>
+      <div class="cat-name">Silberbesteck</div>
+      <p class="cat-desc">Komplette und unvollständige Services in allen Legierungen (800, 835, 925 Sterling u.v.m.). Ankauf auch einzelner Teile oder großer Mengen.</p>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-icon">🏺</div>
+      <div class="cat-name">Porzellan & Tafelservice</div>
+      <p class="cat-desc">Meissen, KPM, Rosenthal und weitere namhafte Manufakturen. Ankauf von Kaffee-, Tee- und Tafelservices sowie einzelnen Rareplaces.</p>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-icon">🖼</div>
+      <div class="cat-name">Gemälde & Kunst</div>
+      <p class="cat-desc">Ankauf von Ölgemälden, Grafiken, Lithografien und Skulpturen – antik und modern. Kostenlose Einschätzung durch erfahrene Kunstkenner.</p>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-icon">🫖</div>
+      <div class="cat-name">Bronze & Zinn</div>
+      <p class="cat-desc">Figuren, Statuen, Vasen und Dekorartikel aus Bronze, Messing, Kupfer und Zinn. Wir bewerten Einzelstücke ebenso wie komplette Sammlungen.</p>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-icon">🪑</div>
+      <div class="cat-name">Antike Möbel & Objekte</div>
+      <p class="cat-desc">Sekretäre, Vitrinen, Schmuckkassetten und andere Kleinmöbel mit historischer Bedeutung. Wir schätzen Stücke aus allen Epochen und Stilen.</p>
+    </div>
+
+    <div class="cat-card">
+      <div class="cat-icon">✦</div>
+      <div class="cat-name">Nachlässe & Haushalte</div>
+      <p class="cat-desc">Sie müssen einen Nachlass oder eine Wohnung auflösen? Wir übernehmen auf Wunsch komplette Haushalte und helfen beim gesamten Prozess.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICE -->
+<section id="service">
+  <div class="service-left">
+    <span class="section-label">Unser Service</span>
+    <h2 class="section-title">Kostenlos.<br><em>Diskret.</em><br>Bundesweit.</h2>
+    <div class="divider"></div>
+    <p style="color: var(--text-muted); line-height: 1.75; font-size: 0.9rem; margin-bottom: 2rem;">
+      Wir verstehen, dass das Verkaufen von Erbstücken und Wertgegenständen eine sensible Angelegenheit ist. Daher setzen wir auf maximale Diskretion, Transparenz und Respekt – bei jedem Schritt des Prozesses.
+    </p>
+    <a href="#kontakt" class="btn-primary" style="display: inline-flex;">Jetzt anfragen →</a>
+  </div>
+  <div class="service-right">
+    <div class="service-card">
+      <div class="service-card-icon">🏠</div>
+      <div class="service-card-title">Kostenloser Hausbesuch</div>
+      <p class="service-card-text">Wir kommen zu Ihnen – ohne Anfahrtskosten, ohne Verpflichtung. Bundesweit, auch kurzfristig.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-card-icon">📋</div>
+      <div class="service-card-title">Professionelle Begutachtung</div>
+      <p class="service-card-text">Unsere Experten bewerten Ihre Stücke vor Ort fachkundig und erklären Ihnen jeden Schritt transparent.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-card-icon">💰</div>
+      <div class="service-card-title">Sofortige Barzahlung</div>
+      <p class="service-card-text">Bei Einigung erhalten Sie den vereinbarten Betrag umgehend bar oder per Sofortüberweisung.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-card-icon">🤝</div>
+      <div class="service-card-title">Vertrauensvoller Ablauf</div>
+      <p class="service-card-text">Absolut diskret, ohne Druck und mit dem nötigen Respekt für Ihre persönliche Geschichte dahinter.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE BANNER -->
+<div class="quote-banner">
+  <blockquote>
+    „Hinter jedem alten Stück steckt eine Geschichte – wir sorgen dafür, dass auch sein Wert erkannt wird."
+  </blockquote>
+  <cite>— Das Schatzhaus-Versprechen</cite>
+</div>
+
+<!-- WHY US -->
+<section id="warum">
+  <div class="warum-list">
+    <span class="section-label">Warum Schatzhaus</span>
+    <h2 class="section-title">Vertrauen,<br>das sich <em>auszahlt</em></h2>
+    <div class="divider"></div>
+
+    <div class="warum-item">
+      <div class="warum-num">01</div>
+      <div class="warum-text">
+        <strong>Bundesweiter Hausbesuch ohne Kosten</strong>
+        <p>Ob München, Hamburg oder Leipzig – wir kommen zu Ihnen. Keine Fahrtkosten, keine versteckten Gebühren.</p>
+      </div>
+    </div>
+    <div class="warum-item">
+      <div class="warum-num">02</div>
+      <div class="warum-text">
+        <strong>Tageshöchstpreise nach aktuellem Kurs</strong>
+        <p>Unsere Preise orientieren sich täglich an den aktuellen Edelmetall- und Marktpreisen – für Ihren maximalen Vorteil.</p>
+      </div>
+    </div>
+    <div class="warum-item">
+      <div class="warum-num">03</div>
+      <div class="warum-text">
+        <strong>Erfahrene & zertifizierte Gutachter</strong>
+        <p>Über 20 Jahre Erfahrung in der Bewertung von Antiquitäten, Schmuck, Kunst und Edelmetallen.</p>
+      </div>
+    </div>
+    <div class="warum-item">
+      <div class="warum-num">04</div>
+      <div class="warum-text">
+        <strong>Komplette Haushaltsauflösung möglich</strong>
+        <p>Auf Wunsch übernehmen wir nicht nur einzelne Stücke, sondern begleiten Sie bei der gesamten Auflösung.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="warum-visual">
+    <div class="warum-visual-title">Unser Versprechen in Zahlen</div>
+    <div class="warum-stat">
+      <div class="warum-stat-num">3.400+</div>
+      <div class="warum-stat-label">Zufriedene Kunden bundesweit</div>
+    </div>
+    <div class="warum-stat">
+      <div class="warum-stat-num">20 J.</div>
+      <div class="warum-stat-label">Erfahrung im Ankauf</div>
+    </div>
+    <div class="warum-stat">
+      <div class="warum-stat-num">24 h</div>
+      <div class="warum-stat-label">Erste Einschätzung innerhalb von</div>
+    </div>
+    <div class="warum-stat">
+      <div class="warum-stat-num">100%</div>
+      <div class="warum-stat-label">Kostenlose & unverbindliche Beratung</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="kontakt">
+  <div class="kontakt-inner">
+    <span class="section-label">Kontakt</span>
+    <h2 class="section-title">Sprechen wir über<br><em>Ihre Schätze</em></h2>
+    <div class="divider" style="margin-left: auto; margin-right: auto;"></div>
+    <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.7;">
+      Schicken Sie uns ein paar Fotos per WhatsApp oder rufen Sie uns direkt an. Sie erhalten innerhalb von 24 Stunden eine erste kostenlose Einschätzung – ohne Verpflichtung.
+    </p>
+
+    <div class="kontakt-methods">
+      <a href="https://wa.me/4930000000" class="kontakt-card">
+        <span class="kontakt-card-icon">💬</span>
+        <span class="kontakt-card-label">WhatsApp</span>
+        <span class="kontakt-card-value">+49 30 000 000</span>
+      </a>
+      <a href="tel:+4930000000" class="kontakt-card">
+        <span class="kontakt-card-icon">📞</span>
+        <span class="kontakt-card-label">Telefon Mo–Sa, 9–19 Uhr</span>
+        <span class="kontakt-card-value">+49 30 000 000</span>
+      </a>
+      <a href="mailto:info@schatzhaus.de" class="kontakt-card">
+        <span class="kontakt-card-icon">✉️</span>
+        <span class="kontakt-card-label">E-Mail</span>
+        <span class="kontakt-card-value">info@schatzhaus.de</span>
+      </a>
+    </div>
+
+    <div class="form-wrap">
+      <div class="form-title">Anfrage senden – wir melden uns schnellstmöglich</div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="name">Ihr Name</label>
+          <input type="text" id="name" placeholder="Max Mustermann" />
+        </div>
+        <div class="form-field">
+          <label for="tel">Telefon / WhatsApp</label>
+          <input type="tel" id="tel" placeholder="+49 ..." />
+        </div>
+        <div class="form-field">
+          <label for="email">E-Mail</label>
+          <input type="email" id="email" placeholder="ihre@email.de" />
+        </div>
+        <div class="form-field">
+          <label for="kategorie">Kategorie</label>
+          <select id="kategorie">
+            <option value="">Bitte auswählen …</option>
+            <option>Gold & Schmuck</option>
+            <option>Luxusuhren</option>
+            <option>Münzen & Medaillen</option>
+            <option>Silberbesteck</option>
+            <option>Porzellan & Service</option>
+            <option>Gemälde & Kunst</option>
+            <option>Bronze & Zinn</option>
+            <option>Antike Möbel</option>
+            <option>Nachlass / Haushaltsauflösung</option>
+            <option>Sonstiges</option>
+          </select>
+        </div>
+        <div class="form-field full">
+          <label for="nachricht">Kurze Beschreibung</label>
+          <textarea id="nachricht" placeholder="Beschreiben Sie kurz, was Sie bewerten lassen möchten …"></textarea>
+        </div>
+      </div>
+      <button class="form-submit" onclick="alert('Danke für Ihre Anfrage! Wir melden uns innerhalb von 24 Stunden.')">
+        Anfrage absenden ✦
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Schatzhaus · Bundesweiter Ankauf</div>
+  <div class="footer-links">
+    <a href="#">Impressum</a>
+    <a href="#">Datenschutz</a>
+    <a href="#">AGB</a>
+  </div>
+  <div class="footer-copy">© 2026 Schatzhaus. Alle Rechte vorbehalten.</div>
+</footer>
+
+</body>
+</html>
